@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Auto Grading System</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .header h1 {
+        color: #333;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header p {
+        color: #666;
+        font-size: 1.1em;
+      }
+
+      .upload-section {
+        margin-bottom: 30px;
+        padding: 25px;
+        border: 2px dashed #e0e0e0;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .upload-section:hover {
+        border-color: #667eea;
+        background-color: #f8f9ff;
+      }
+
+      .upload-section h3 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+        display: flex;
+        align-items: center;
+      }
+
+      .upload-section h3:before {
+        content: "📄";
+        margin-right: 10px;
+        font-size: 1.2em;
+      }
+
+      .upload-section:nth-child(3) h3:before {
+        content: "✍️";
+      }
+
+      .file-input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1em;
+        transition: border-color 0.3s ease;
+        background: white;
+      }
+
+      .file-input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+      }
+
+      .file-info {
+        margin-top: 10px;
+        font-size: 0.9em;
+        color: #666;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.2em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+
+      .features {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .features h4 {
+        color: #333;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .feature-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        font-size: 0.9em;
+        color: #666;
+      }
+
+      .feature-item:before {
+        content: "✓";
+        color: #4caf50;
+        font-weight: bold;
+        margin-right: 8px;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 25px;
+        }
+
+        .feature-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>AI Auto Grading System</h1>
+        <p>
+          Upload question papers and student scripts for intelligent grading
+        </p>
+      </div>
+
+      <form method="POST" enctype="multipart/form-data">
+        <div class="upload-section">
+          <h3>Question Paper</h3>
+          <input
+            type="file"
+            name="question_file"
+            class="file-input"
+            accept=".pdf,.png,.jpg,.jpeg"
+            required
+          />
+          <div class="file-info">Upload PDF or image containing questions</div>
+        </div>
+
+        <div class="upload-section">
+          <h3>Student Answer Script</h3>
+          <input
+            type="file"
+            name="student_file"
+            class="file-input"
+            accept=".pdf,.png,.jpg,.jpeg"
+            required
+          />
+          <div class="file-info">
+            Upload PDF or image of handwritten answers
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">🚀 Start Grading</button>
+      </form>
+
+      <div class="features">
+        <h4>System Features</h4>
+        <div class="feature-list">
+          <div class="feature-item">OCR Text Extraction</div>
+          <div class="feature-item">AI Answer Generation</div>
+          <div class="feature-item">Intelligent Comparison</div>
+          <div class="feature-item">Partial Credit Scoring</div>
+          <div class="feature-item">PDF & Image Support</div>
+          <div class="feature-item">Detailed Feedback</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

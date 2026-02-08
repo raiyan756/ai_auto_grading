@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grading Results - AI Auto Grading System</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        font-size: 1.1em;
+        opacity: 0.9;
+      }
+
+      .summary {
+        padding: 30px;
+        background: #f8f9ff;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+      }
+
+      .summary-item {
+        flex: 1;
+      }
+
+      .summary-value {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .summary-value.total {
+        color: #4caf50;
+      }
+      .summary-value.percentage {
+        color: #2196f3;
+      }
+      .summary-value.max {
+        color: #666;
+      }
+
+      .summary-label {
+        color: #666;
+        font-size: 1em;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .results {
+        padding: 30px;
+      }
+
+      .question-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .question-card:hover {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .question-header {
+        background: #f8f9ff;
+        padding: 20px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .question-number {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 1.1em;
+      }
+
+      .score-badge {
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: bold;
+        color: white;
+        font-size: 1.1em;
+      }
+
+      .score-excellent {
+        background: #4caf50;
+      }
+      .score-good {
+        background: #8bc34a;
+      }
+      .score-average {
+        background: #ff9800;
+      }
+      .score-poor {
+        background: #f44336;
+      }
+
+      .question-content {
+        padding: 25px;
+      }
+
+      .content-section {
+        margin-bottom: 20px;
+      }
+
+      .content-section h4 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+        display: flex;
+        align-items: center;
+      }
+
+      .content-section h4:before {
+        margin-right: 10px;
+        font-size: 1.2em;
+      }
+
+      .question-text h4:before {
+        content: "❓";
+      }
+      .llm-answer h4:before {
+        content: "🤖";
+      }
+      .student-answer h4:before {
+        content: "✍️";
+      }
+      .feedback h4:before {
+        content: "💭";
+      }
+
+      .content-text {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 10px;
+        border-left: 4px solid #667eea;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .student-answer .content-text {
+        border-left-color: #4caf50;
+      }
+
+      .feedback .content-text {
+        border-left-color: #ff9800;
+        font-style: italic;
+      }
+
+      .actions {
+        padding: 30px;
+        text-align: center;
+        background: #f8f9ff;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .btn {
+        padding: 15px 30px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-block;
+        margin: 0 10px;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(135deg, #757575, #616161);
+      }
+
+      @media (max-width: 768px) {
+        .summary {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .question-header {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        .container {
+          margin: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>📝 Grading Results</h1>
+        <p>AI-powered evaluation completed successfully</p>
+      </div>
+
+      <div class="summary">
+        <div class="summary-item">
+          <div class="summary-value total">{{ total_score }}</div>
+          <div class="summary-label">Total Score</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-value percentage">{{ percentage }}%</div>
+          <div class="summary-label">Percentage</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-value max">{{ max_score }}</div>
+          <div class="summary-label">Max Score</div>
+        </div>
+      </div>
+
+      <div class="results">
+        {% for result in results %}
+        <div class="question-card">
+          <div class="question-header">
+            <div class="question-number">Question {{ result.question_no }}</div>
+            <div
+              class="score-badge {% if result.score == 1 %}score-excellent {% else %}score-poor{% endif %}"
+            >
+              {{ result.score }}/{{ result.max_score }}
+            </div>
+          </div>
+
+          <div class="question-content">
+            <div class="content-section question-text">
+              <h4>Question</h4>
+              <div class="content-text">{{ result.question }}</div>
+            </div>
+
+            <div class="content-section llm-answer">
+              <h4>Model Answer</h4>
+              <div class="content-text">{{ result.llm_answer }}</div>
+            </div>
+
+            <div class="content-section student-answer">
+              <h4>Student Answer</h4>
+              <div class="content-text">{{ result.student_answer }}</div>
+            </div>
+
+            <div class="content-section feedback">
+              <h4>AI Feedback</h4>
+              <div class="content-text">{{ result.feedback }}</div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="actions">
+        <a href="/" class="btn">🔄 Grade Another Script</a>
+        <a
+          href="#"
+          class="btn btn-secondary"
+          onclick="window.print(); return false;"
+          >🖨️ Print Results</a
+        >
+      </div>
+    </div>
+
+    <script>
+      // Add some interactivity
+      document.addEventListener("DOMContentLoaded", function () {
+        // Animate score values on load
+        const scoreValues = document.querySelectorAll(".summary-value");
+        scoreValues.forEach((value) => {
+          const finalValue = parseInt(value.textContent);
+          let current = 0;
+          const increment = finalValue / 30;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= finalValue) {
+              value.textContent =
+                finalValue + (value.textContent.includes("%") ? "%" : "");
+              clearInterval(timer);
+            } else {
+              value.textContent =
+                Math.floor(current) +
+                (value.textContent.includes("%") ? "%" : "");
+            }
+          }, 50);
+        });
+
+        // Add click to expand/collapse functionality for question cards
+        const questionCards = document.querySelectorAll(".question-card");
+        questionCards.forEach((card) => {
+          card.addEventListener("click", function () {
+            const content = card.querySelector(".question-content");
+            content.style.display =
+              content.style.display === "none" ? "block" : "none";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+flask
+werkzeug
+ultralytics
+pdf2image
+opencv-python
+pytesseract
+transformers
+torch
+sentencepiece
+accelerate
+Pillow
+
+# for installing popular "https://github.com/oschwartz10612/poppler-windows/releases"for use of popular we may need to set the path as an environmental variable also   install pytessaract "https://github.com/tesseract-ocr/tesseract" 
