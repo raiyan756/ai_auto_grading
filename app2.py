@@ -57,9 +57,7 @@ def parse_option(text):
 
 # NEW FUNCTION: Extract handwritten answers from answer sheet
 def extract_handwritten_answers(image_path):
-    """
-    Extract answers from handwritten answer sheet in format: 1. Answer, 2. Answer, etc.
-    """
+
     image = cv2.imread(image_path)
     if image is None:
         print(f"Error: Could not read handwritten answer sheet at {image_path}")
@@ -75,7 +73,7 @@ def extract_handwritten_answers(image_path):
     
     print(f"Extracted OCR text from handwritten answers:\n{ocr_text}")
     
-    # Parse answers in format "1. Answer", "2. Answer", etc.
+   
     handwritten_answers = {}
     lines = ocr_text.split('\n')
     
@@ -90,7 +88,7 @@ def extract_handwritten_answers(image_path):
             r'^(\d+)\)\s+(.+)$',   # 1) Answer
             r'^(\d+):\s+(.+)$',    # 1: Answer
             r'^Question\s*(\d+)\.?\s*(.+)$',  # Question 1. Answer
-            r'^Q\.?\s*(\d+)\.?\s*(.+)$',      # Q1. Answer or Q.1 Answer
+            r'^Q\.?\s*(\d+)\.?\s*(.+)$',     
         ]
         
         for pattern in patterns:
